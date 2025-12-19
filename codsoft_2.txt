@@ -1,0 +1,74 @@
+#include <iostream>
+#include <limits>
+
+double add(double a, double b) { return a + b; }
+double subtract(double a, double b) { return a - b; }
+double multiply(double a, double b) { return a * b; }
+double divide(double a, double b) { 
+    if (b == 0) throw std::invalid_argument("Division by zero!");
+    return a / b; 
+}
+
+int main() {
+    double num1, num2, result;
+    int choice;
+    
+    std::cout << "=== Basic Calculator ===" << std::endl;
+    
+    while (true) {
+        std::cout << "\nEnter first number: ";
+        if (!(std::cin >> num1)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid input! Please enter a number." << std::endl;
+            continue;
+        }
+        
+        std::cout << "Enter second number: ";
+        if (!(std::cin >> num2)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid input! Please enter a number." << std::endl;
+            continue;
+        }
+        
+        std::cout << "\nChoose operation:" << std::endl;
+        std::cout << "1. Addition (+)" << std::endl;
+        std::cout << "2. Subtraction (-)" << std::endl;
+        std::cout << "3. Multiplication (*)" << std::endl;
+        std::cout << "4. Division (/)" << std::endl;
+        std::cout << "5. Exit" << std::endl;
+        std::cout << "Enter choice (1-5): ";
+        
+        if (!(std::cin >> choice) || choice < 1 || choice > 5) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid choice! Please enter 1-5." << std::endl;
+            continue;
+        }
+        
+        if (choice == 5) break;
+        
+        try {
+            switch (choice) {
+                case 1: result = add(num1, num2); 
+                    std::cout << num1 << " + " << num2 << " = " << result << std::endl;
+                    break;
+                case 2: result = subtract(num1, num2); 
+                    std::cout << num1 << " - " << num2 << " = " << result << std::endl;
+                    break;
+                case 3: result = multiply(num1, num2); 
+                    std::cout << num1 << " * " << num2 << " = " << result << std::endl;
+                    break;
+                case 4: result = divide(num1, num2); 
+                    std::cout << num1 << " / " << num2 << " = " << result << std::endl;
+                    break;
+            }
+        } catch (const std::invalid_argument& e) {
+            std::cout << e.what() << std::endl;
+        }
+    }
+    
+    std::cout << "Thank you for using the calculator!" << std::endl;
+    return 0;
+}
